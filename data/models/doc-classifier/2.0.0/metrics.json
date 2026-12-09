@@ -1,0 +1,120 @@
+{
+  "model": "doc-classifier",
+  "version": "2.0.0",
+  "framework": "pytorch 2.15.0+cpu",
+  "encoder": "sentence-transformers/all-MiniLM-L6-v2 (frozen, mean-pooled over <=8 chunks)",
+  "features": [
+    "has_table",
+    "n_money",
+    "n_dates",
+    "log_lines",
+    "digit_ratio",
+    "has_iban",
+    "kw_invoice",
+    "kw_agreement",
+    "kw_statement",
+    "kw_receipt",
+    "kw_po",
+    "kw_claim",
+    "kw_id",
+    "kw_letter"
+  ],
+  "n_train": 2916,
+  "n_val": 324,
+  "n_test": 810,
+  "macro_f1": 1.0,
+  "accuracy": 1.0,
+  "ece": 0.0004,
+  "ece_before_temperature": 0.0532,
+  "macro_f1_heavy_noise_fresh_seed": 0.9938,
+  "temperature": 0.0742,
+  "epochs_trained": 12,
+  "per_class": {
+    "invoice": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 90.0
+    },
+    "contract": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 90.0
+    },
+    "bank_statement": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 90.0
+    },
+    "id_document": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 90.0
+    },
+    "purchase_order": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 90.0
+    },
+    "insurance_claim": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 90.0
+    },
+    "receipt": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 90.0
+    },
+    "letter": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 90.0
+    },
+    "other": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 90.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 810.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 810.0
+    }
+  },
+  "comparison_vs_v1_same_split": {
+    "v1": {
+      "macro_f1": 1.0,
+      "accuracy": 1.0,
+      "ece": 0.0022,
+      "macro_f1_heavy_noise_fresh_seed": 1.0
+    },
+    "v2": {
+      "macro_f1": 1.0,
+      "accuracy": 1.0,
+      "ece": 0.0004,
+      "ece_before_temperature": 0.0532,
+      "macro_f1_heavy_noise_fresh_seed": 0.9938
+    },
+    "v2_at_least_as_good_on_f1_and_ece": true
+  },
+  "default_active_version": "2.0.0",
+  "train_seconds": 880.8,
+  "data": "synthetic (intellidoc_ml.synth.documents), identical generator/seed/split to v1"
+}

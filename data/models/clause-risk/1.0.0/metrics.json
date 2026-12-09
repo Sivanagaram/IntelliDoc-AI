@@ -1,0 +1,73 @@
+{
+  "model": "clause-risk",
+  "version": "1.0.0",
+  "framework": "pytorch 2.15.0+cpu",
+  "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+  "labels": [
+    "auto_renewal",
+    "unlimited_liability",
+    "penalty",
+    "exclusivity",
+    "non_compete",
+    "data_transfer",
+    "termination_for_convenience",
+    "unusual_payment_terms"
+  ],
+  "n_train": 1960,
+  "n_val": 420,
+  "n_test": 420,
+  "macro_f1": 0.9774,
+  "micro_f1": 0.9776,
+  "per_label": {
+    "auto_renewal": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "threshold": 0.5
+    },
+    "unlimited_liability": {
+      "precision": 1.0,
+      "recall": 0.9231,
+      "f1": 0.96,
+      "threshold": 0.5
+    },
+    "penalty": {
+      "precision": 1.0,
+      "recall": 0.9706,
+      "f1": 0.9851,
+      "threshold": 0.5
+    },
+    "exclusivity": {
+      "precision": 0.9677,
+      "recall": 0.9677,
+      "f1": 0.9677,
+      "threshold": 0.5
+    },
+    "non_compete": {
+      "precision": 1.0,
+      "recall": 0.96,
+      "f1": 0.9796,
+      "threshold": 0.5
+    },
+    "data_transfer": {
+      "precision": 0.9667,
+      "recall": 0.9667,
+      "f1": 0.9667,
+      "threshold": 0.5
+    },
+    "termination_for_convenience": {
+      "precision": 1.0,
+      "recall": 0.9655,
+      "f1": 0.9825,
+      "threshold": 0.5
+    },
+    "unusual_payment_terms": {
+      "precision": 0.9565,
+      "recall": 1.0,
+      "f1": 0.9778,
+      "threshold": 0.5
+    }
+  },
+  "train_seconds": 49.5,
+  "data": "synthetic clauses (intellidoc_ml.synth.clauses)"
+}

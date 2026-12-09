@@ -1,0 +1,17 @@
+{
+  "n_per_class": 450,
+  "seed": 13,
+  "test_size": 0.2,
+  "max_chars": 12000,
+  "word_ngrams": [
+    1,
+    2
+  ],
+  "char_ngrams": [
+    3,
+    5
+  ],
+  "C": 4.0,
+  "calibration": "isotonic, cv=3",
+  "python": "3.12.13"
+}

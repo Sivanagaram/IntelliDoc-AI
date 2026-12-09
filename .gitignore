@@ -1,0 +1,39 @@
+# --- secrets: never commit ---
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# --- environments & dependencies (recreated by scripts/setup.ps1) ---
+.venv/
+venv/
+node_modules/
+
+# --- runtime data (database, uploads, search index, downloaded models) ---
+data/pg/
+data/storage/
+data/faiss/
+data/models/hf/
+data/exports/
+data/*.log
+# trained models (~20 MB) ARE committed so a fresh clone works without retraining:
+#   data/models/doc-classifier/  data/models/anomaly-iforest/  data/models/clause-risk/
+
+# --- build / cache output ---
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+.vite/
+
+# --- logs & OS/editor files ---
+*.log
+.DS_Store
+Thumbs.db
+.idea/

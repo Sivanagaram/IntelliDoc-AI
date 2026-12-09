@@ -1,0 +1,10 @@
+{
+  "auto_renewal": 0.5,
+  "unlimited_liability": 0.5,
+  "penalty": 0.5,
+  "exclusivity": 0.5,
+  "non_compete": 0.5,
+  "data_transfer": 0.5,
+  "termination_for_convenience": 0.5,
+  "unusual_payment_terms": 0.5
+}

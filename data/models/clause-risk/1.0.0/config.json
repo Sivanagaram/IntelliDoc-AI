@@ -1,0 +1,7 @@
+{
+  "epochs": 80,
+  "lr": 0.002,
+  "batch": 64,
+  "seed": 1234,
+  "arch": "Linear(dim,256)-GELU-Dropout(0.2)-Linear(256,K)"
+}

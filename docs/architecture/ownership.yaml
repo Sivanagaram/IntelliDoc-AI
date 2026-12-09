@@ -1,0 +1,86 @@
+# Machine-readable file ownership. Source of truth for scripts/check_ownership.py.
+# First matching glob wins (more specific globs listed first). Paths relative to repo root.
+agents:
+  A1-auth:
+    - backend/app/modules/auth/**
+    - backend/app/modules/users/**
+    - backend/app/modules/audit/**
+    - docs/modules/auth.md
+  A2-documents:
+    - backend/app/modules/documents/**
+    - backend/app/modules/jobs/**
+    - backend/app/pipeline/orchestrator.py
+    - backend/app/pipeline/queue.py
+    - backend/app/pipeline/model_cache.py
+    - backend/alembic/versions/*_documents_*.py
+    - docs/modules/documents.md
+  A3-ocr:
+    - ml/intellidoc_ml/preprocessing/**
+    - ml/intellidoc_ml/ocr/**
+    - ml/tests/preprocessing/**
+    - ml/tests/ocr/**
+    - backend/app/modules/ocr/**
+    - docs/modules/ocr.md
+  A4-nlp:
+    - ml/intellidoc_ml/classification/**
+    - ml/intellidoc_ml/nlp/**
+    - ml/training/classification/**
+    - ml/training/ner/**
+    - ml/tests/classification/**
+    - ml/tests/nlp/**
+    - backend/app/modules/extraction/**
+    - backend/app/modules/review/**
+    - backend/alembic/versions/*_extraction_*.py
+    - docs/modules/extraction.md
+  A5-risk:
+    - ml/intellidoc_ml/risk/**
+    - ml/training/risk/**
+    - ml/tests/risk/**
+    - backend/app/modules/risk/**
+    - backend/alembic/versions/*_risk_*.py
+    - docs/modules/risk.md
+  A6-search:
+    - ml/intellidoc_ml/embeddings/**
+    - ml/intellidoc_ml/vector/**
+    - ml/tests/embeddings/**
+    - ml/tests/vector/**
+    - backend/app/modules/search/**
+    - backend/app/modules/models_registry/**
+    - scripts/register_model.py
+    - docs/modules/search.md
+  A7-genai:
+    - ml/intellidoc_ml/genai/**
+    - ml/tests/genai/**
+    - backend/app/modules/genai/**
+    - docs/modules/genai.md
+  A8-fe-shell:
+    - frontend/src/main.tsx
+    - frontend/src/app/**
+    - frontend/src/shared/api/client.ts
+    - frontend/src/shared/api/sse.ts
+    - frontend/src/shared/ui/**
+    - frontend/src/shared/hooks/**
+    - frontend/src/shared/lib/**
+    - frontend/src/features/auth/**
+    - frontend/src/features/admin/**
+    - frontend/public/**
+  A9-fe-documents:
+    - frontend/src/features/documents/**
+    - frontend/src/features/viewer/**
+    - frontend/src/features/review/**
+  A10-fe-insights:
+    - frontend/src/features/risk/**
+    - frontend/src/features/search/**
+    - frontend/src/features/chat/**
+    - frontend/src/features/dashboard/**
+    - backend/app/modules/dashboard/**
+  A11-qa:
+    - e2e/**
+    - backend/tests/integration/**
+    - docs/qa/**
+  A0-platform:   # everything not matched above
+    - "**"
+shared_writable:   # any agent may create new files here, never edit others' files
+  - docs/change-requests/CR-*.md
+  - docs/qa/issues/*.md
+  - ml/notebooks/<agent-id>/**

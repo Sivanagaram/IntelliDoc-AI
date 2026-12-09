@@ -1,0 +1,9 @@
+{
+  "n_estimators": 300,
+  "contamination": "auto",
+  "seed": 42,
+  "n_normal": 4000,
+  "score": "100*sigmoid(-k*(df-c))",
+  "finding_threshold": 60,
+  "org_min_rows": 50
+}

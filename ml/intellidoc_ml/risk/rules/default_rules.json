@@ -1,0 +1,167 @@
+[
+  {
+    "code": "INV_TOTAL_MISMATCH", "name": "Invoice total does not add up", "category": "financial",
+    "applies_to": ["invoice"], "severity": "high", "weight": 1.0,
+    "definition": {
+      "all": [
+        {"field": "subtotal", "op": "exists"},
+        {"field": "invoice_total", "op": "exists"},
+        {"expr": {"abs_diff": [{"sum": ["subtotal", "tax_amount"]}, "invoice_total"]}, "op": "gt", "value": 0.01}
+      ],
+      "evidence": ["subtotal", "tax_amount", "invoice_total"],
+      "message": "Subtotal + tax ({subtotal} + {tax_amount}) does not equal the invoice total ({invoice_total})."
+    }
+  },
+  {
+    "code": "INV_DUP_NUMBER", "name": "Duplicate invoice number", "category": "fraud",
+    "applies_to": ["invoice"], "severity": "high", "weight": 1.0,
+    "definition": {
+      "all": [
+        {"field": "invoice_number", "op": "exists"},
+        {"expr": {"count": {"lookup_history": {"fn": "field_occurrences", "args": ["invoice_number", {"field": "invoice_number"}]}}}, "op": "gt", "value": 0}
+      ],
+      "evidence": ["invoice_number", "vendor_name"],
+      "message": "Invoice number {invoice_number} already appears on another document in this organisation."
+    }
+  },
+  {
+    "code": "INV_DUP_CONTENT", "name": "Near-duplicate invoice content", "category": "fraud",
+    "applies_to": ["invoice"], "severity": "high", "weight": 0.9,
+    "definition": {
+      "all": [
+        {"expr": {"count": {"lookup_history": {"fn": "near_duplicates", "args": [0.97]}}}, "op": "gt", "value": 0}
+      ],
+      "evidence": ["invoice_number", "invoice_total"],
+      "message": "This invoice is almost identical (cosine > 0.97) to another invoice already on file."
+    }
+  },
+  {
+    "code": "INV_BANK_CHANGED", "name": "Vendor bank account changed", "category": "fraud",
+    "applies_to": ["invoice"], "severity": "critical", "weight": 1.0,
+    "definition": {
+      "all": [
+        {"field": "iban", "op": "exists"},
+        {"field": "vendor_name", "op": "exists"},
+        {"expr": {"count": {"lookup_history": {"fn": "vendor_bank_accounts", "args": [{"field": "vendor_name"}]}}}, "op": "gt", "value": 0},
+        {"field": "iban", "op": "not_in", "value": {"lookup_history": {"fn": "vendor_bank_accounts", "args": [{"field": "vendor_name"}]}}}
+      ],
+      "evidence": ["iban", "vendor_name"],
+      "message": "IBAN {iban} differs from the bank account(s) previously used by {vendor_name}."
+    }
+  },
+  {
+    "code": "INV_ROUND_AMOUNT", "name": "Suspiciously round invoice total", "category": "fraud",
+    "applies_to": ["invoice"], "severity": "medium", "weight": 0.8,
+    "definition": {
+      "all": [
+        {"field": "invoice_total", "op": "gte", "value": 1000},
+        {"expr": {"mod": ["invoice_total", 100]}, "op": "eq", "value": 0}
+      ],
+      "evidence": ["invoice_total"],
+      "message": "The invoice total {invoice_total} is a round amount, a common pattern in fabricated invoices."
+    }
+  },
+  {
+    "code": "INV_FUTURE_DATE", "name": "Invoice dated in the future", "category": "compliance",
+    "applies_to": ["invoice"], "severity": "medium", "weight": 1.0,
+    "definition": {
+      "all": [{"field": "invoice_date", "op": "date_after", "value": "today"}],
+      "evidence": ["invoice_date"],
+      "message": "The invoice date {invoice_date} is later than today ({var:today})."
+    }
+  },
+  {
+    "code": "INV_DUE_BEFORE_ISSUE", "name": "Due date before invoice date", "category": "compliance",
+    "applies_to": ["invoice"], "severity": "medium", "weight": 1.0,
+    "definition": {
+      "all": [{"field": "due_date", "op": "date_before", "value": {"field": "invoice_date"}}],
+      "evidence": ["invoice_date", "due_date"],
+      "message": "The due date {due_date} is before the invoice date {invoice_date}."
+    }
+  },
+  {
+    "code": "CTR_AUTO_RENEWAL", "name": "Auto-renewal without notice period", "category": "contractual",
+    "applies_to": ["contract"], "severity": "medium", "weight": 1.0,
+    "definition": {
+      "all": [
+        {"expr": {"var": "text"}, "op": "regex", "value": "(automatically\\s+renew\\w*|auto[\\s-]?renew\\w*|renew\\w*\\s+automatically|evergreen)"},
+        {"expr": {"var": "text"}, "op": "not_regex", "value": "renew[^.]{0,200}?\\d+\\)?\\s+(calendar\\s+)?(days|months)['’]?\\s+(prior\\s+)?(written\\s+)?notice|notice[^.]{0,120}?renew"}
+      ],
+      "message": "The contract renews automatically and no notice period for opting out was found."
+    }
+  },
+  {
+    "code": "CTR_UNLIMITED_LIABILITY", "name": "Unlimited liability or uncapped indemnity", "category": "contractual",
+    "applies_to": ["contract"], "severity": "high", "weight": 1.0,
+    "definition": {
+      "any": [
+        {"expr": {"var": "text"}, "op": "regex", "value": "liabilit\\w*[^.]{0,80}?\\b(unlimited|uncapped|without\\s+(any\\s+)?limit\\w*)|unlimited\\s+liabilit\\w*"},
+        {"expr": {"var": "text"}, "op": "regex", "value": "indemnif\\w*[^.]{0,120}?without\\s+(any\\s+)?limit\\w*"}
+      ],
+      "message": "The contract contains unlimited liability or an uncapped indemnity."
+    }
+  },
+  {
+    "code": "CTR_MISSING_TERMINATION", "name": "No termination clause", "category": "contractual",
+    "applies_to": ["contract"], "severity": "medium", "weight": 1.0,
+    "definition": {
+      "all": [{"expr": {"var": "text"}, "op": "not_regex", "value": "\\bterminat\\w*"}],
+      "message": "No termination clause was found in the contract."
+    }
+  },
+  {
+    "code": "CTR_GOVERNING_LAW_FOREIGN", "name": "Governing law outside allowed jurisdictions", "category": "compliance",
+    "applies_to": ["contract"], "severity": "medium", "weight": 0.8,
+    "definition": {
+      "all": [
+        {"field": "governing_law", "op": "exists"},
+        {"expr": {"var": "org.allowed_jurisdictions"}, "op": "exists"},
+        {"field": "governing_law", "op": "not_contains_any", "value": {"var": "org.allowed_jurisdictions"}}
+      ],
+      "evidence": ["governing_law"],
+      "message": "The governing law ({governing_law}) is not in the organisation's allowed jurisdictions."
+    }
+  },
+  {
+    "code": "BANK_BALANCE_INCONSISTENT", "name": "Statement balances do not reconcile", "category": "financial",
+    "applies_to": ["bank_statement"], "severity": "high", "weight": 1.0,
+    "definition": {
+      "all": [
+        {"field": "opening_balance", "op": "exists"},
+        {"field": "closing_balance", "op": "exists"},
+        {"expr": {"abs_diff": [{"sum": ["opening_balance", "total_credits"]}, {"sum": ["closing_balance", "total_debits"]}]}, "op": "gt", "value": 0.01}
+      ],
+      "evidence": ["opening_balance", "total_credits", "total_debits", "closing_balance"],
+      "message": "Opening balance {opening_balance} + credits {total_credits} - debits {total_debits} does not equal the closing balance {closing_balance}."
+    }
+  },
+  {
+    "code": "ID_EXPIRED", "name": "Identity document expired", "category": "compliance",
+    "applies_to": ["id_document"], "severity": "high", "weight": 1.0,
+    "definition": {
+      "all": [{"field": "expiry_date", "op": "date_before", "value": "today"}],
+      "evidence": ["expiry_date", "document_number"],
+      "message": "The document expired on {expiry_date}."
+    }
+  },
+  {
+    "code": "PII_EXPOSURE", "name": "Sensitive personal data present", "category": "pii",
+    "applies_to": ["*"], "severity": "medium", "weight": 1.0,
+    "definition": {
+      "any": [
+        {"expr": {"count": {"entities": "CARD"}}, "op": "gt", "value": 0},
+        {"expr": {"count": {"entities": "SSN"}}, "op": "gt", "value": 0},
+        {"expr": {"count": {"entities": "PAN"}}, "op": "gt", "value": 0}
+      ],
+      "message": "The document contains full card numbers, social security numbers or national tax IDs ({var:entities.SENSITIVE.count} found)."
+    }
+  },
+  {
+    "code": "OCR_LOW_CONFIDENCE", "name": "Low OCR confidence", "category": "quality",
+    "applies_to": ["*"], "severity": "low", "weight": 1.0,
+    "definition": {
+      "all": [{"expr": {"var": "ocr.min_page_confidence"}, "op": "lt", "value": 0.6}],
+      "message": "At least one page has OCR confidence {var:ocr.min_page_confidence}, below 0.6 (poor scan or possible tampering)."
+    }
+  }
+]

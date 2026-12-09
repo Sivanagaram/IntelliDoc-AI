@@ -1,0 +1,196 @@
+{
+  "model": "doc-classifier",
+  "version": "1.0.0",
+  "framework": "scikit-learn 1.9.1",
+  "n_train": 3240,
+  "n_test": 810,
+  "macro_f1": 0.9975,
+  "accuracy": 0.9975,
+  "ece": 0.0038,
+  "macro_f1_heavy_noise_fresh_seed": 1.0,
+  "per_class": {
+    "bank_statement": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 90.0
+    },
+    "contract": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 90.0
+    },
+    "id_document": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 90.0
+    },
+    "insurance_claim": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 90.0
+    },
+    "invoice": {
+      "precision": 1.0,
+      "recall": 0.9888888888888889,
+      "f1-score": 0.994413407821229,
+      "support": 90.0
+    },
+    "letter": {
+      "precision": 0.9782608695652174,
+      "recall": 1.0,
+      "f1-score": 0.989010989010989,
+      "support": 90.0
+    },
+    "other": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 90.0
+    },
+    "purchase_order": {
+      "precision": 1.0,
+      "recall": 0.9888888888888889,
+      "f1-score": 0.994413407821229,
+      "support": 90.0
+    },
+    "receipt": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 90.0
+    },
+    "accuracy": 0.9975308641975309,
+    "macro avg": {
+      "precision": 0.9975845410628019,
+      "recall": 0.9975308641975309,
+      "f1-score": 0.997537533850383,
+      "support": 810.0
+    },
+    "weighted avg": {
+      "precision": 0.9975845410628018,
+      "recall": 0.9975308641975309,
+      "f1-score": 0.997537533850383,
+      "support": 810.0
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "bank_statement",
+      "contract",
+      "id_document",
+      "insurance_claim",
+      "invoice",
+      "letter",
+      "other",
+      "purchase_order",
+      "receipt"
+    ],
+    "matrix": [
+      [
+        90,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        90,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        90,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        90,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        89,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        90,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        90,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        89,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        90
+      ]
+    ]
+  },
+  "train_seconds": 33.9,
+  "data": "synthetic (intellidoc_ml.synth.documents, Faker multi-locale + OCR noise)"
+}
